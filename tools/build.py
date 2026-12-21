@@ -1,7 +1,8 @@
 import json, os
-import os
+import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://lutaelbert.github.io"
+BASE = os.environ.get("BASE", "")
+SITE = "https://lutaelbert.github.io" + BASE
 GH = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 011-2.7 3.6 3.6 0 01.1-2.7s.8-.3 2.8 1a9.6 9.6 0 015 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 011 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>'
 LI = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 3.5a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3zM9 9h2.9v1.7c.4-.8 1.4-1.9 3.3-1.9 3.4 0 4 2.2 4 5.2V21h-3v-6.2c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21H9z"/></svg>'
 LINKEDIN = "https://www.linkedin.com/in/elbert-luta-376711180"
@@ -66,7 +67,7 @@ def page(path, title, desc, body, current="", jsonld=None, og_type="website"):
 <footer class="sitefoot">
 <div class="wrap">
 <span>© 2026 Elbert Luta · ELabs · Cebu, Philippines</span>
-<span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="https://github.com/LutaElbert">GitHub</a> · <a href="{LINKEDIN}">LinkedIn</a> · <a href="/linklogs-privacy/">LinkLogs privacy policy</a></span>
+<span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="https://github.com/LutaElbert">GitHub</a> · <a href="{LINKEDIN}">LinkedIn</a> · <a href="https://lutaelbert.github.io/linklogs-privacy/">LinkLogs privacy policy</a></span>
 </div>
 </footer>
 </body>
@@ -74,6 +75,7 @@ def page(path, title, desc, body, current="", jsonld=None, og_type="website"):
 '''
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
+    html = re.sub(r'(href|src|srcset)="/(?!/)', lambda m: m.group(1) + '="' + BASE + "/", html)
     open(full, "w").write(html)
 
 PERSON = {"@context": "https://schema.org", "@type": "Person", "name": "Elbert Luta",

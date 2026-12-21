@@ -70,6 +70,7 @@ def page(path, title, desc, body, current="", jsonld=None, og_type="website"):
 <span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="https://github.com/LutaElbert">GitHub</a> · <a href="{LINKEDIN}">LinkedIn</a> · <a href="https://lutaelbert.github.io/linklogs-privacy/">LinkLogs privacy policy</a></span>
 </div>
 </footer>
+<script src="/assets/js/zoom.js" defer></script>
 </body>
 </html>
 '''

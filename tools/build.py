@@ -77,7 +77,7 @@ def page(path, title, desc, body, current="", jsonld=None, og_type="website"):
     open(full, "w").write(html)
 
 PERSON = {"@context": "https://schema.org", "@type": "Person", "name": "Elbert Luta",
-          "jobTitle": "Software Engineer · AI Engineer", "url": SITE + "/",
+          "jobTitle": "Senior Android Engineer · AI Engineer", "url": SITE + "/",
           "email": "mailto:" + EMAIL,
           "address": {"@type": "PostalAddress", "addressLocality": "Cebu", "addressCountry": "PH"},
           "sameAs": ["https://github.com/LutaElbert", LINKEDIN],

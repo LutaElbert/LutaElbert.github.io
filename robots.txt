@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lutaelbert.github.io/sitemap.xml

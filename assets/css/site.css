@@ -80,7 +80,7 @@ p{margin:0}
 .foot{margin-top:48px;font-size:14px;color:var(--onDark3)}.foot a{color:var(--blueOnDark);padding:14px 0;display:inline-block}
 
 /* inner pages */
-.page{padding:64px 0 96px}
+.page{padding-top:64px;padding-bottom:96px}
 .page h1{font-size:60px;letter-spacing:-.04em;font-weight:800;max-width:860px}
 .page .lede{margin-top:20px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:48px 0}

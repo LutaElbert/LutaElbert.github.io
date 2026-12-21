@@ -51,7 +51,7 @@ p{margin:0}
 .flow li.end{background:var(--blue)}
 .flow li+li::before{content:"→";position:absolute;left:-20px;top:50%;transform:translateY(-50%);color:#8e8e93}
 .meta{font-size:14px;color:var(--ink3)}
-.card h3{font-size:26px;line-height:1.15}
+.card h3,.card h2{font-size:26px;line-height:1.15}
 .card .desc{font-size:16px;color:var(--ink2)}
 .stack{font-size:13px;color:var(--ink3)}
 .feat .stack{color:var(--onDark3)}

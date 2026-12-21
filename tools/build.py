@@ -295,6 +295,7 @@ about = f'''<div class="wrap page">
 </div>'''
 
 projects = projects.replace("FPSHOT", pic("flowpilot","FlowPilot side panel: the Create tab building a prompt pack","shot",480,1053))
+projects = projects.replace("<h3>", "<h2>").replace("</h3>", "</h2>")
 notfound = '''<div class="wrap page"><h1>Page not found.</h1><p class="lede">That link doesn’t go anywhere. Try the home page or the project list.</p><div class="ctas"><a class="btn" href="/">Go home</a><a class="tlink" href="/projects.html">All projects ›</a></div></div>'''
 
 import sys

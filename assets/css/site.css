@@ -51,6 +51,11 @@ p{margin:0}
 .flow li.end{background:var(--blue)}
 .flow li+li::before{content:"→";position:absolute;left:-20px;top:50%;transform:translateY(-50%);color:#8e8e93}
 .meta{font-size:14px;color:var(--ink3)}
+.tagged{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.bento .card .tagged{flex-direction:column;align-items:flex-start}
+.repo{font-size:12px;font-weight:600;line-height:1;padding:6px 10px;border-radius:999px;white-space:nowrap;background:var(--soft);color:var(--ink2)}
+.repo-public{background:#e8f1fb;color:#0058b0}
+.feat .repo{background:var(--dark2);color:var(--onDark2)}
 .card h3,.card h2{font-size:26px;line-height:1.15}
 .card .desc{font-size:16px;color:var(--ink2)}
 .stack{font-size:13px;color:var(--ink3)}

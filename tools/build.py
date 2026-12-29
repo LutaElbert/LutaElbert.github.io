@@ -317,6 +317,20 @@ sgal = f'<p style="margin:24px 0">{pic("sarisaur-1","SariSaur demo store: weekly
 home = home.replace("SARISHOT", sshot)
 ss = ss.replace("SARIGALLERY", sgal)
 
+# Repo visibility tags. Update here when a repo changes visibility on GitHub.
+REPOS = {"The Software Factory": "Private", "LinkLogs": "Private", "SariSaur": "Private", "ContextLock": "Public",
+         "Cineserye": "Public", "FlowPilot": "Private", "SynapTable": "Public", "Reelwind": "Private",
+         "Movie App &amp; CMP Movie App": "Private"}
+def tag(html):
+    """Add a Public/Private repo tag to every project's meta line; fail if a project has none."""
+    def sub(m):
+        attrs, meta, head, title = m.groups()
+        name = title if title in REPOS else meta.split(" · ")[0]
+        v = REPOS[name]
+        return f'<p class="meta tagged"{attrs}><span>{meta}</span><span class="repo repo-{v.lower()}">{v} repo</span></p>{head}{title}<'
+    return re.sub(r'<p class="meta"([^>]*)>([^<]*)</p>(\s*<h[23][^>]*>)([^<]*)<', sub, html)
+home, projects = tag(home), tag(projects)
+
 page("index.html", "Elbert Luta — Android & AI Engineer", "Senior Android engineer building AI-powered apps and the automation that ships them. 7+ years across Android, iOS and TV. Based in Cebu, working remotely.", home, "", PERSON)
 case("work/software-factory.html", "The Software Factory — Elbert Luta", "A self-hosted, AI-assisted delivery pipeline: agents draft, tests gate, people approve.", "The Software Factory", "A self-hosted delivery pipeline where AI agents draft changes, automated tests block anything that fails, and a person approves every release.", [("Where", "Icered"), ("When", "May–Sep 2026"), ("Role", "Designed &amp; deployed")], sf, "Work")
 case("work/linklogs.html", "LinkLogs — Elbert Luta", "A private link saver with on-device AI: Smart Groups, Smart Digest and meaning-based search. Android and iOS.", "LinkLogs", "A link saver that organises itself — and keeps everything on your phone.", [("Platforms", "Android &amp; iOS"), ("Role", "Solo build"), ("Status", "In development")], ll, "Work")
